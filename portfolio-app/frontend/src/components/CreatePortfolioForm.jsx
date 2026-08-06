@@ -33,18 +33,19 @@ function CreatePortfolioForm({ onCreated }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ margin: '1rem 0' }}>
-      <input
-        type="text"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        placeholder="Portfolio name"
-        style={{ padding: '0.5rem', marginRight: '0.5rem' }}
-      />
-      <button type="submit" disabled={submitting}>
-        {submitting ? 'Creating...' : 'Create Portfolio'}
-      </button>
-      {error && <p style={{ color: 'red' }}>{error}</p>}
+    <form onSubmit={handleSubmit}>
+      <div className="form-bar">
+        <input
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Portfolio name"
+        />
+        <button type="submit" disabled={submitting}>
+          {submitting ? 'Creating…' : 'Create portfolio'}
+        </button>
+      </div>
+      {error && <p className="error-text">{error}</p>}
     </form>
   );
 }
