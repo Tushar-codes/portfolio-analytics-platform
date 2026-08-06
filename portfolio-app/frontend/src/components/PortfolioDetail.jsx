@@ -4,7 +4,7 @@ import AddHoldingForm from './AddHoldingForm';
 import RebalanceView from './RebalanceView';
 import AIInsights from './AIInsights';
 
-const API_BASE = 'http://localhost:4000/api';
+const API_BASE = import.meta.env.VITE_API_BASE;
 
 function PortfolioDetail() {
   const { id } = useParams();

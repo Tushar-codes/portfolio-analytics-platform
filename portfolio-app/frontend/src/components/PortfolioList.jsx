@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CreatePortfolioForm from './CreatePortfolioForm';
 
-const API_BASE = 'http://localhost:4000/api';
+const API_BASE = import.meta.env.VITE_API_BASE;
 
 function PortfolioList() {
   const [portfolios, setPortfolios] = useState([]);
