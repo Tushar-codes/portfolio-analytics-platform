@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import CreatePortfolioForm from './components/CreatePortfolioForm';
 
 const API_BASE = 'http://localhost:4000/api';
 
@@ -26,6 +27,9 @@ function App() {
   return (
     <div style={{ padding: '2rem', fontFamily: 'sans-serif' }}>
       <h1>My Portfolios</h1>
+      <CreatePortfolioForm
+  onCreated={(newPortfolio) => setPortfolios([...portfolios, newPortfolio])}
+/>
       {portfolios.length === 0 ? (
         <p>No portfolios yet.</p>
       ) : (
