@@ -20,7 +20,7 @@ model Portfolio {
 
 model Holding {
   id           String        @id @default(cuid())
-  portfolio    Portfolio     @relation(fields: [portfolioId], references: [id])
+  portfolio    Portfolio     @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
   portfolioId  String
   ticker       String
   shares       Float
