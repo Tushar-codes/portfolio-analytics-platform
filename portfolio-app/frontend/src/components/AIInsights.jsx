@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 
-const API_BASE = 'http://localhost:4000/api';
+const API_BASE = import.meta.env.VITE_API_BASE;
 
 function AIInsights({ portfolioId }) {
   const [commentary, setCommentary] = useState(null);

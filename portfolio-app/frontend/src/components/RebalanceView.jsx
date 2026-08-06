@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const API_BASE = 'http://localhost:4000/api';
+const API_BASE = import.meta.env.VITE_API_BASE;
 
 function RebalanceView({ portfolioId }) {
   const [data, setData] = useState(null);
