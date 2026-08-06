@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import AddHoldingForm from './AddHoldingForm';
+import RebalanceView from './RebalanceView';
+import AIInsights from './AIInsights';
 
 const API_BASE = 'http://localhost:4000/api';
 
@@ -103,6 +105,9 @@ function PortfolioDetail() {
           </tbody>
         </table>
       )}
+
+      <RebalanceView portfolioId={portfolio.id} />
+      <AIInsights portfolioId={portfolio.id} />
     </div>
   );
 }
