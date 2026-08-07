@@ -55,6 +55,23 @@ function PortfolioDetail() {
     }
   };
 
+  const handleUpdateTarget = async (holdingId, newTarget) => {
+  try {
+    const res = await fetch(`${API_BASE}/holdings/${holdingId}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ targetPct: parseFloat(newTarget) }),
+    });
+    if (!res.ok) throw new Error('Failed to update target');
+    const updated = await res.json();
+    setPortfolio({
+      ...portfolio,
+      holdings: portfolio.holdings.map((h) => (h.id === updated.id ? updated : h)),
+    });
+  } catch (err) {
+    alert(err.message);
+  }
+};
   if (loading) return <div className="page"><p>Loading…</p></div>;
   if (error) return <div className="page"><p className="error-text">{error}</p></div>;
   if (!portfolio) return <div className="page"><p>Portfolio not found.</p></div>;
@@ -94,7 +111,19 @@ function PortfolioDetail() {
               <tr key={h.id}>
                 <td><span className="ticker-badge">{h.ticker}</span></td>
                 <td>{h.shares}</td>
-                <td>{h.targetPct ?? '—'}</td>
+                <td>
+  <input
+    type="number"
+    defaultValue={h.targetPct ?? ''}
+    placeholder="—"
+    onBlur={(e) => {
+      if (e.target.value !== '' && parseFloat(e.target.value) !== h.targetPct) {
+        handleUpdateTarget(h.id, e.target.value);
+      }
+    }}
+    style={{ width: '70px', padding: '0.35rem 0.5rem' }}
+  />
+</td>
                 <td>
                   <button className="btn-ghost" onClick={() => handleDeleteHolding(h.id, h.ticker)}>
                     Remove
